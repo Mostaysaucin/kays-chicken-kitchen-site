@@ -99,7 +99,7 @@ export default function RootLayout({
       name: "Kay's Chicken Kitchen - Bearss Ave",
       alternateName: "Kay's Kitchen",
       description:
-        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Full-Service location with late night hours.",
+        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Pickup restaurant with late night hours.",
       url: "https://kayschickenkitchen.com",
       telephone: "+1-813-893-0415",
       email: "kayssmokehouse@gmail.com",
@@ -160,7 +160,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
           rel="stylesheet"
         />
         <script
@@ -171,7 +171,7 @@ export default function RootLayout({
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-[var(--primary)] focus:text-white focus:px-4 focus:py-2 focus:rounded"
+          className="skip-link"
         >
           Skip to content
         </a>

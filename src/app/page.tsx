@@ -1,48 +1,45 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Story from "@/components/Story";
-import Menu from "@/components/Menu";
-import SignatureSauce from "@/components/SignatureSauce";
-import Reviews from "@/components/Reviews";
-import Instagram from "@/components/Instagram";
-import Locations from "@/components/Locations";
-import Catering from "@/components/Catering";
-import OrderCTA from "@/components/OrderCTA";
-import Footer from "@/components/Footer";
-import MobileStickyBar from "@/components/MobileStickyBar";
-import ClientProviders from "@/components/ClientProviders";
-import LocationPicker from "@/components/LocationPicker";
+import Redesign from "@/components/Redesign";
+import { menuByLocation, type MenuItem } from "@/lib/menu-data";
+
+function startingPrice(items: MenuItem[], withSide = false) {
+  const prices = items.flatMap((item) =>
+    item.sizes
+      ? item.sizes.map((size) =>
+          withSide ? (size.comboPrice ?? size.price) : size.price,
+        )
+      : item.price
+        ? [withSide ? (item.comboPrice ?? item.price) : item.price]
+        : [],
+  );
+  return (
+    "$" +
+    Math.min(...prices.map((price) => Number(price.replace("$", "")))).toFixed(
+      2,
+    )
+  );
+}
 
 export default function Home() {
+  const categories = Object.values(menuByLocation).flat();
+  const wings = categories
+    .filter((category) => category.id === "chitown-whole-wings")
+    .flatMap((category) => category.items);
+  // The seafood card advertises baskets with sides, so use combo prices.
+  const seafood = categories
+    .filter((category) => category.id === "seafood")
+    .flatMap((category) => category.items)
+    .filter((item) => /^(Catfish|Shrimp|Jumbo Shrimp)/.test(item.name));
+  const waffles = categories
+    .filter((category) => category.id === "kays-chicken-waffle")
+    .flatMap((category) => category.items)
+    .filter((item) => item.name !== "Waffle Only");
   return (
-    <ClientProviders>
-      <Header />
-      <main id="main-content">
-        {/* Section 1: Hero - Dark */}
-        <Hero />
-        {/* Section 2: Story - Warm Off-White */}
-        <Story />
-        {/* Section 3: Menu - Dark */}
-        <Menu />
-        {/* Section 4: Signature Sauce - Red Band */}
-        <SignatureSauce />
-        {/* Section 5: Reviews - Dark */}
-        <Reviews />
-        {/* Section 6: Instagram - Warm Off-White */}
-        <Instagram />
-        {/* Section 7: Locations - Warm Off-White */}
-        <Locations />
-        {/* Section 8: Catering - Dark */}
-        <Catering />
-        {/* Section 9: Order CTA - Red Band */}
-        <OrderCTA />
-      </main>
-      {/* Section 10: Footer - Dark */}
-      <Footer />
-      {/* Mobile Sticky Bottom Bar */}
-      <MobileStickyBar />
-      {/* Location Picker Modal */}
-      <LocationPicker />
-    </ClientProviders>
+    <Redesign
+      prices={{
+        wings: startingPrice(wings),
+        seafood: startingPrice(seafood, true),
+        waffles: startingPrice(waffles),
+      }}
+    />
   );
 }

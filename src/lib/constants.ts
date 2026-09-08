@@ -7,7 +7,7 @@ export const EMAIL = "kayssmokehouse@gmail.com";
 export const INSTAGRAM_URL = "https://instagram.com/kayschickenkitchen";
 export const FACEBOOK_URL = "https://facebook.com/kayschickenkitchen";
 export const TIKTOK_URL = "https://tiktok.com/@kayskitchentampa";
-export const HERO_BG_IMAGE = "/images/hero-bg.jpg";
+export const HERO_BG_IMAGE = "/images/chicken-waffles-banner.png";
 
 // Location types and centralized data
 export type LocationId = "causeway" | "bearss";
@@ -60,7 +60,7 @@ export const LOCATIONS: Record<LocationId, LocationData> = {
   bearss: {
     id: "bearss",
     name: "Bearss Ave",
-    type: "Full-Service",
+    type: "Pickup restaurant",
     address: "2808 E Bearss Ave",
     city: "Tampa, FL 33613",
     phone: PHONE,
