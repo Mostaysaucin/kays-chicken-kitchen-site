@@ -941,6 +941,14 @@ a:focus-visible {
 .bearss address {
   color: #f1eddd;
 }
+.payment-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.location-main > div {
+  min-width: 0;
+}
 .pin {
   font-size: 35px;
 }

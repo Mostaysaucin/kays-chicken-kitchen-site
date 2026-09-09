@@ -455,7 +455,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             <article className="location-card causeway">
               <div className="location-top">
                 <span>01</span>
-                <span>Satellite kitchen</span>
+                <span>{LOCATIONS.causeway.type}</span>
               </div>
               <div className="location-main">
                 <div>
@@ -469,6 +469,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                     <br />
                     Tampa, FL 33619
                   </address>
+                  <p className="payment-note">{LOCATIONS.causeway.paymentNote}</p>
                 </div>
                 <span className="pin">⌖</span>
               </div>
@@ -500,6 +501,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                     <br />
                     Tampa, FL 33613
                   </address>
+                  <p className="payment-note">{LOCATIONS.bearss.paymentNote}</p>
                 </div>
                 <span className="pin">⌖</span>
               </div>
@@ -623,7 +625,8 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             <span className="option-number">01</span>
             <span>
               <strong>Causeway Blvd.</strong>
-              <small>Satellite kitchen · Card only</small>
+              <small>{LOCATIONS.causeway.type}</small>
+              <small>{LOCATIONS.causeway.paymentNote}</small>
             </span>
             <span>→</span>
           </a>
@@ -637,6 +640,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             <span>
               <strong>Bearss Ave.</strong>
               <small>{LOCATIONS.bearss.type} · Late night</small>
+              <small>{LOCATIONS.bearss.paymentNote}</small>
             </span>
             <span>→</span>
           </a>

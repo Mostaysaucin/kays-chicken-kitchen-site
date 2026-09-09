@@ -46,7 +46,7 @@ export default function RootLayout({
       name: "Kay's Chicken Kitchen - Causeway Blvd",
       alternateName: "Kay's Kitchen",
       description:
-        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Satellite location. Card only, no cash.",
+        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Cashless pickup restaurant accepting cards, Apple Pay and Google Pay.",
       url: "https://kayschickenkitchen.com",
       telephone: "+1-813-893-0415",
       email: "kayssmokehouse@gmail.com",
@@ -99,7 +99,7 @@ export default function RootLayout({
       name: "Kay's Chicken Kitchen - Bearss Ave",
       alternateName: "Kay's Kitchen",
       description:
-        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Pickup restaurant with late night hours.",
+        "Tampa's ONLY Chicago Style Fried Chicken & Fish with the Authentic Chicago Style Mild Sauce. Cashless pickup restaurant with late night hours, accepting cards, Apple Pay and Google Pay.",
       url: "https://kayschickenkitchen.com",
       telephone: "+1-813-893-0415",
       email: "kayssmokehouse@gmail.com",

@@ -86,7 +86,7 @@ export default function Footer() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <p className="text-sm font-bold" style={{ color: hydrated && selectedLocation === "causeway" ? "var(--secondary)" : "var(--text-primary)" }}>
-                    Causeway Blvd (Satellite)
+                    Causeway Blvd ({LOCATIONS.causeway.type})
                   </p>
                   {hydrated && selectedLocation === "causeway" && (
                     <span className="text-[9px] px-1.5 py-0.5 rounded-full" style={{ background: "var(--secondary)", color: "var(--text-on-secondary)", fontFamily: "var(--font-heading)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
@@ -104,12 +104,12 @@ export default function Footer() {
                   10323 Causeway Blvd, Tampa, FL 33619
                 </a>
                 <p className="text-xs mt-1" style={{ color: "var(--text-secondary)" }}>Tue-Thu 11am-8:30pm | Fri-Sat 11am-12am</p>
-                <p className="text-xs mt-0.5" style={{ color: "var(--primary)" }}>Card Only</p>
+                <p className="text-xs mt-0.5" style={{ color: "var(--primary)" }}>{LOCATIONS.causeway.paymentNote}</p>
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <p className="text-sm font-bold" style={{ color: hydrated && selectedLocation === "bearss" ? "var(--secondary)" : "var(--text-primary)" }}>
-                    Bearss Ave (Full-Service)
+                    Bearss Ave ({LOCATIONS.bearss.type})
                   </p>
                   {hydrated && selectedLocation === "bearss" && (
                     <span className="text-[9px] px-1.5 py-0.5 rounded-full" style={{ background: "var(--secondary)", color: "var(--text-on-secondary)", fontFamily: "var(--font-heading)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
@@ -127,6 +127,7 @@ export default function Footer() {
                   2808 E Bearss Ave, Tampa, FL 33613
                 </a>
                 <p className="text-xs mt-1" style={{ color: "var(--text-secondary)" }}>Tue-Thu 11am-12am | Fri-Sat 11am-3am | Sun 12pm-12am</p>
+                <p className="text-xs mt-0.5" style={{ color: "var(--primary)" }}>{LOCATIONS.bearss.paymentNote}</p>
               </div>
               <div>
                 <a href={PHONE_HREF} className="text-sm font-bold hover:underline" style={{ color: "var(--primary)" }}>
