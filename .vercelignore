@@ -1,0 +1,11 @@
+.git/
+node_modules/
+.next/
+out/
+.codex/
+.claude/
+.gstack/
+.code-task/
+graphify-out/
+.env*
+*.tsbuildinfo

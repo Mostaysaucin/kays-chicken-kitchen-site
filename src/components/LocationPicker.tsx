@@ -36,8 +36,8 @@ export default function LocationPicker() {
   if (!showPicker) return null;
 
   const locationCards: { id: LocationId; icon: string; hoursLine: string }[] = [
-    { id: "causeway", icon: "📍", hoursLine: "Tue-Thu 11am-8:30pm | Fri-Sat 11am-12am | Card Only" },
-    { id: "bearss", icon: "🏠", hoursLine: "Tue-Thu 11am-12am | Fri-Sat 11am-3am | Sun 12pm-12am" },
+    { id: "causeway", icon: "📍", hoursLine: "Tue-Thu 11am-8:30pm | Fri-Sat 11am-10pm | Cashless" },
+    { id: "bearss", icon: "🏠", hoursLine: "Tue-Thu 11am-10pm | Fri-Sat 11am-12am | Sun 12pm-10pm" },
   ];
 
   // Newcomer info screen
@@ -118,8 +118,8 @@ export default function LocationPicker() {
                       Payment Info
                     </p>
                     <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                      <strong style={{ color: "var(--text-primary)" }}>Causeway Blvd:</strong> Card only, no cash accepted at any time.<br />
-                      <strong style={{ color: "var(--text-primary)" }}>Bearss Ave:</strong> Cash accepted before 5 PM. Card only after 5 PM.<br />
+                      <strong style={{ color: "var(--text-primary)" }}>Causeway Blvd:</strong> {LOCATIONS.causeway.paymentNote}.<br />
+                      <strong style={{ color: "var(--text-primary)" }}>Bearss Ave:</strong> {LOCATIONS.bearss.paymentNote}.<br />
                       All sales are final. No refunds or exchanges once payment is completed.
                     </p>
                   </div>

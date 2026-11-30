@@ -7,7 +7,8 @@ export const EMAIL = "kayssmokehouse@gmail.com";
 export const INSTAGRAM_URL = "https://instagram.com/kayschickenkitchen";
 export const FACEBOOK_URL = "https://facebook.com/kayschickenkitchen";
 export const TIKTOK_URL = "https://tiktok.com/@kayskitchentampa";
-export const HERO_BG_IMAGE = "/images/hero-bg.jpg";
+export const HERO_BG_IMAGE = "/images/chicken-waffles-banner.png";
+export const PAYMENT_NOTE = "Cashless · Cards, Apple Pay & Google Pay";
 
 // Location types and centralized data
 export type LocationId = "causeway" | "bearss";
@@ -39,44 +40,44 @@ export const LOCATIONS: Record<LocationId, LocationData> = {
   causeway: {
     id: "causeway",
     name: "Causeway Blvd",
-    type: "Satellite Location",
+    type: "Pickup restaurant",
     address: "10323 Causeway Blvd",
     city: "Tampa, FL 33619",
     phone: PHONE,
     hours: [
       { days: "Tue - Thu", time: "11:00 AM - 8:30 PM" },
-      { days: "Fri - Sat", time: "11:00 AM - 12:00 AM" },
+      { days: "Fri - Sat", time: "11:00 AM - 10:00 PM" },
       { days: "Mon & Sun", time: "Closed" },
     ],
     hoursNote: "Last order 10 min before close",
-    paymentNote: "Card Only • No Cash",
-    features: ["Takeout", "Card Only"],
+    paymentNote: PAYMENT_NOTE,
+    features: ["Pickup", "Cashless", "Apple Pay", "Google Pay"],
     googleRating: "4.2",
     googleReviews: "171",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=10323+Causeway+Blvd+Tampa+FL+33619",
     orderUrl: ORDER_CAUSEWAY,
-    highlight: "Card Only \u2022 No Cash",
+    highlight: "Cashless",
   },
   bearss: {
     id: "bearss",
     name: "Bearss Ave",
-    type: "Full-Service",
+    type: "Pickup restaurant",
     address: "2808 E Bearss Ave",
     city: "Tampa, FL 33613",
     phone: PHONE,
     hours: [
-      { days: "Tue - Thu", time: "11:00 AM - 12:00 AM" },
-      { days: "Fri - Sat", time: "11:00 AM - 3:00 AM" },
-      { days: "Sun", time: "12:00 PM - 12:00 AM" },
+      { days: "Tue - Thu", time: "11:00 AM - 10:00 PM" },
+      { days: "Fri - Sat", time: "11:00 AM - 12:00 AM" },
+      { days: "Sun", time: "12:00 PM - 10:00 PM" },
       { days: "Mon", time: "Closed" },
     ],
     hoursNote: null,
-    paymentNote: null,
-    features: ["Dine-In", "Takeout", "Late Night"],
+    paymentNote: PAYMENT_NOTE,
+    features: ["Pickup", "Cashless", "Apple Pay", "Google Pay", "Late Night"],
     googleRating: "4.6",
     googleReviews: "206",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=2808+E+Bearss+Ave+Tampa+FL+33613",
     orderUrl: ORDER_BEARSS,
-    highlight: "Open until 3AM on weekends!",
+    highlight: "Open until midnight on weekends!",
   },
 };
