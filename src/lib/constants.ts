@@ -46,7 +46,7 @@ export const LOCATIONS: Record<LocationId, LocationData> = {
     phone: PHONE,
     hours: [
       { days: "Tue - Thu", time: "11:00 AM - 8:30 PM" },
-      { days: "Fri - Sat", time: "11:00 AM - 12:00 AM" },
+      { days: "Fri - Sat", time: "11:00 AM - 10:00 PM" },
       { days: "Mon & Sun", time: "Closed" },
     ],
     hoursNote: "Last order 10 min before close",
@@ -66,9 +66,9 @@ export const LOCATIONS: Record<LocationId, LocationData> = {
     city: "Tampa, FL 33613",
     phone: PHONE,
     hours: [
-      { days: "Tue - Thu", time: "11:00 AM - 12:00 AM" },
-      { days: "Fri - Sat", time: "11:00 AM - 3:00 AM" },
-      { days: "Sun", time: "12:00 PM - 12:00 AM" },
+      { days: "Tue - Thu", time: "11:00 AM - 10:00 PM" },
+      { days: "Fri - Sat", time: "11:00 AM - 12:00 AM" },
+      { days: "Sun", time: "12:00 PM - 10:00 PM" },
       { days: "Mon", time: "Closed" },
     ],
     hoursNote: null,
@@ -78,6 +78,6 @@ export const LOCATIONS: Record<LocationId, LocationData> = {
     googleReviews: "206",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=2808+E+Bearss+Ave+Tampa+FL+33613",
     orderUrl: ORDER_BEARSS,
-    highlight: "Open until 3AM on weekends!",
+    highlight: "Open until midnight on weekends!",
   },
 };

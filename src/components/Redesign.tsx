@@ -98,7 +98,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
     <>
       <div className="announcement">
         <span>
-          Now serving Tampa late — Bearss Ave. open until 3 AM Fri–Sat
+          Now serving Tampa late — Bearss Ave. open until midnight Fri–Sat
         </span>
         <span className="rating">★ 4.4 from 776+ locals</span>
       </div>

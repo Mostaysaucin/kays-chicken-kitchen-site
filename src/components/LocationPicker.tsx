@@ -36,8 +36,8 @@ export default function LocationPicker() {
   if (!showPicker) return null;
 
   const locationCards: { id: LocationId; icon: string; hoursLine: string }[] = [
-    { id: "causeway", icon: "📍", hoursLine: "Tue-Thu 11am-8:30pm | Fri-Sat 11am-12am | Cashless" },
-    { id: "bearss", icon: "🏠", hoursLine: "Tue-Thu 11am-12am | Fri-Sat 11am-3am | Sun 12pm-12am" },
+    { id: "causeway", icon: "📍", hoursLine: "Tue-Thu 11am-8:30pm | Fri-Sat 11am-10pm | Cashless" },
+    { id: "bearss", icon: "🏠", hoursLine: "Tue-Thu 11am-10pm | Fri-Sat 11am-12am | Sun 12pm-10pm" },
   ];
 
   // Newcomer info screen

@@ -83,7 +83,7 @@ export default function RootLayout({
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Friday", "Saturday"],
           opens: "11:00",
-          closes: "00:00",
+          closes: "22:00",
         },
       ],
       sameAs: [
@@ -130,19 +130,19 @@ export default function RootLayout({
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Tuesday", "Wednesday", "Thursday"],
           opens: "11:00",
-          closes: "00:00",
+          closes: "22:00",
         },
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Friday", "Saturday"],
           opens: "11:00",
-          closes: "03:00",
+          closes: "00:00",
         },
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: "Sunday",
           opens: "12:00",
-          closes: "00:00",
+          closes: "22:00",
         },
       ],
       sameAs: [
