@@ -39,6 +39,7 @@ function LocationHours({ location }: { location: LocationId }) {
 export default function Redesign({ prices }: { prices: FeaturedPrices }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef<string | null>(null);
@@ -221,22 +222,59 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
           </div>
         </section>
         <section className="marquee" aria-label="Menu favorites">
-          <div className="marquee-inner">
-            <span>Whole wings</span>
-            <i aria-hidden="true">✦</i>
-            <span>Catfish</span>
-            <i aria-hidden="true">✦</i>
-            <span>Chicago mild sauce</span>
-            <i aria-hidden="true">✦</i>
-            <span>Chicken & waffle</span>
-            <i aria-hidden="true">✦</i>
-            <span aria-hidden="true">Whole wings</span>
-            <i aria-hidden="true">✦</i>
-            <span aria-hidden="true">Catfish</span>
-            <i aria-hidden="true">✦</i>
-            <span aria-hidden="true">Chicago mild sauce</span>
-            <i aria-hidden="true">✦</i>
+          <div
+            className={marqueePaused ? "marquee-inner paused" : "marquee-inner"}
+          >
+            <div className="marquee-group">
+              <span>Whole wings</span>
+              <i aria-hidden="true">✦</i>
+              <span>Catfish</span>
+              <i aria-hidden="true">✦</i>
+              <span>Chicago mild sauce</span>
+              <i aria-hidden="true">✦</i>
+              <span>Chicken & waffle</span>
+              <i aria-hidden="true">✦</i>
+              <span aria-hidden="true">Whole wings</span>
+              <i aria-hidden="true">✦</i>
+              <span aria-hidden="true">Catfish</span>
+              <i aria-hidden="true">✦</i>
+              <span aria-hidden="true">Chicago mild sauce</span>
+              <i aria-hidden="true">✦</i>
+              <span aria-hidden="true">Chicken & waffle</span>
+              <i aria-hidden="true">✦</i>
+            </div>
+            <div className="marquee-group" aria-hidden="true">
+              <span>Whole wings</span>
+              <i>✦</i>
+              <span>Catfish</span>
+              <i>✦</i>
+              <span>Chicago mild sauce</span>
+              <i>✦</i>
+              <span>Chicken & waffle</span>
+              <i>✦</i>
+              <span>Whole wings</span>
+              <i>✦</i>
+              <span>Catfish</span>
+              <i>✦</i>
+              <span>Chicago mild sauce</span>
+              <i>✦</i>
+              <span>Chicken & waffle</span>
+              <i>✦</i>
+            </div>
           </div>
+          <button
+            type="button"
+            className="marquee-toggle"
+            aria-pressed={marqueePaused}
+            aria-label={
+              marqueePaused
+                ? "Play scrolling menu favorites"
+                : "Pause scrolling menu favorites"
+            }
+            onClick={() => setMarqueePaused((paused) => !paused)}
+          >
+            <span aria-hidden="true">{marqueePaused ? "▶" : "❚❚"}</span>
+          </button>
         </section>
 
         <section className="signature" id="story">
