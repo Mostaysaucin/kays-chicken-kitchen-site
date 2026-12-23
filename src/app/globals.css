@@ -3,7 +3,7 @@
   --paper: #f3efe7;
   --gold: #edb509;
   --red: #c74424;
-  --sage: #7d8a50;
+  --sage: #636f3d;
   --cream: #fffaf0;
   --muted: #686158;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -234,7 +234,7 @@ a:focus-visible {
   align-items: center;
   gap: 9px;
   margin: 0 0 18px;
-  color: var(--red);
+  color: #bd3d1e;
   font:
     600 11px/1 "Oswald",
     sans-serif;
@@ -414,7 +414,7 @@ a:focus-visible {
   gap: 28px;
   width: max-content;
   padding-left: 28px;
-  animation: drift 32s linear infinite;
+  animation: drift-settle 4.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   font:
     600 22px/1 "Oswald",
     sans-serif;
@@ -426,9 +426,12 @@ a:focus-visible {
   font-size: 17px;
   font-style: normal;
 }
-@keyframes drift {
+@keyframes drift-settle {
+  from {
+    transform: translateX(0);
+  }
   to {
-    transform: translateX(-35%);
+    transform: translateX(-14%);
   }
 }
 .signature {
@@ -439,7 +442,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #7a746b;
+  color: #6d675e;
   font:
     600 11px/1 "Oswald",
     sans-serif;
@@ -447,7 +450,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 .kicker span {
-  color: var(--red);
+  color: #bd3d1e;
 }
 .signature-grid {
   display: grid;
@@ -581,6 +584,9 @@ a:focus-visible {
 }
 .menu-heading h2 {
   font-size: clamp(53px, 6vw, 86px);
+}
+.menu .eyebrow {
+  color: #e05a38;
 }
 .round-link {
   display: flex;
@@ -745,7 +751,7 @@ a:focus-visible {
   width: 41px;
   height: 41px;
   border-radius: 50%;
-  background: var(--red);
+  background: #b03618;
   color: #fff;
   font:
     600 20px/1 "Playfair Display",
@@ -774,8 +780,11 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1.03fr 0.97fr;
   min-height: 550px;
-  background: var(--red);
+  background: #b03618;
   color: #fff9ee;
+}
+.experience .eyebrow.light {
+  color: #fff1b8;
 }
 .experience-copy {
   display: flex;
@@ -792,7 +801,7 @@ a:focus-visible {
 .experience-copy > p:not(.eyebrow) {
   max-width: 360px;
   margin: 25px 0;
-  color: #ffe3d7;
+  color: #fff8f2;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -838,7 +847,7 @@ a:focus-visible {
   display: flex;
   gap: 3px;
   margin-bottom: 24px;
-  color: var(--red);
+  color: #8f260e;
 }
 .quote-panel blockquote {
   max-width: 440px;
@@ -916,8 +925,11 @@ a:focus-visible {
 .location-top span:last-child {
   color: var(--gold);
 }
+.bearss .location-top {
+  color: #fffdf8;
+}
 .bearss .location-top span:last-child {
-  color: #fff1b5;
+  color: #fff5c8;
 }
 .location-main {
   display: flex;
@@ -939,7 +951,7 @@ a:focus-visible {
   line-height: 1.52;
 }
 .bearss address {
-  color: #f1eddd;
+  color: #f7f5eb;
 }
 .payment-note {
   margin: 12px 0 0;
@@ -968,7 +980,7 @@ a:focus-visible {
   line-height: 1.45;
 }
 .bearss .location-footer p {
-  color: #eff0dd;
+  color: #f7f5eb;
 }
 .location-footer a {
   display: inline-flex;
@@ -983,7 +995,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 .bearss .location-footer a {
-  color: #fff3bb;
+  color: #fff5c8;
 }
 .catering {
   position: relative;
@@ -1006,13 +1018,16 @@ a:focus-visible {
   letter-spacing: -0.06em;
   transform: translateY(-50%);
 }
+.catering .eyebrow {
+  color: #7a1f0a;
+}
 .catering h2 {
   max-width: 720px;
   margin-bottom: 23px;
   font-size: clamp(56px, 7vw, 98px);
 }
 .catering h2 span {
-  color: var(--red);
+  color: #aa3114;
 }
 .catering > p:not(.eyebrow) {
   max-width: 410px;
@@ -1149,7 +1164,7 @@ a:focus-visible {
   color: var(--red);
 }
 .option-number {
-  color: var(--red);
+  color: #bd3d1e;
   font:
     600 12px/1 "Oswald",
     sans-serif;

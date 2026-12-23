@@ -96,11 +96,13 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
 
   return (
     <>
-      <div className="announcement">
+      <div className="announcement" role="region" aria-label="Announcement">
         <span>
           Now serving Tampa late — Bearss Ave. open until midnight Fri–Sat
         </span>
-        <span className="rating">★ 4.4 from 776+ locals</span>
+        <span className="rating">
+          <span aria-hidden="true">★</span> 4.4 from 776+ locals
+        </span>
       </div>
       <header className={scrolled ? "header scrolled" : "header"}>
         <a
@@ -112,7 +114,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             src="/images/kays-kitchen-logo.png"
             width={118}
             height={79}
-            alt="Kay's Chicken Kitchen"
+            alt=""
           />
         </a>
         <nav className="nav" aria-label="Main navigation">
@@ -123,14 +125,17 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
         </nav>
         <div className="header-actions">
           <a className="phone" href={PHONE_HREF}>
-            ⌕ <span>{PHONE}</span>
+            <span aria-hidden="true">⌕</span> <span>{PHONE}</span>
           </a>
           <button
             type="button"
             onClick={openOrder}
             className="order-btn header-order js-order"
           >
-            Order online <span className="arrow">↗</span>
+            Order online{" "}
+            <span className="arrow" aria-hidden="true">
+              ↗
+            </span>
           </button>
           <button
             className="hamburger"
@@ -154,7 +159,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
           <a href="#locations">Locations</a>
           <a href="#catering">Catering</a>
           <button type="button" onClick={openOrder} className="js-order">
-            Order online →
+            Order online <span aria-hidden="true">→</span>
           </button>
         </nav>
       </header>
@@ -164,8 +169,8 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
           <div className="hero-image" aria-hidden="true"></div>
           <div className="hero-content">
             <p className="eyebrow light">
-              <span className="dot"></span> Black-owned · Woman-owned · Est.
-              2017
+              <span className="dot" aria-hidden="true"></span> Black-owned ·
+              Woman-owned · Est. 2017
             </p>
             <h1>
               Your new <span>chicken spot.</span>
@@ -180,10 +185,10 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                 onClick={openOrder}
                 className="order-btn hero-order js-order"
               >
-                Start your order ↘
+                Start your order <span aria-hidden="true">↘</span>
               </button>
               <a className="text-btn" href="#menu">
-                Explore the menu <span>↘</span>
+                Explore the menu <span aria-hidden="true">↘</span>
               </a>
             </div>
             <div className="hero-trust">
@@ -206,9 +211,11 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
               <br />
               sauce
             </span>
-            <span className="side-note-arrow">↘</span>
+            <span className="side-note-arrow" aria-hidden="true">
+              ↘
+            </span>
           </a>
-          <div className="scroll-note">
+          <div className="scroll-note" aria-hidden="true">
             <span>Scroll to get hungry</span>
             <span className="scroll-line"></span>
           </div>
@@ -216,19 +223,19 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
         <section className="marquee" aria-label="Menu favorites">
           <div className="marquee-inner">
             <span>Whole wings</span>
-            <i>✦</i>
+            <i aria-hidden="true">✦</i>
             <span>Catfish</span>
-            <i>✦</i>
+            <i aria-hidden="true">✦</i>
             <span>Chicago mild sauce</span>
-            <i>✦</i>
+            <i aria-hidden="true">✦</i>
             <span>Chicken & waffle</span>
-            <i>✦</i>
-            <span>Whole wings</span>
-            <i>✦</i>
-            <span>Catfish</span>
-            <i>✦</i>
-            <span>Chicago mild sauce</span>
-            <i>✦</i>
+            <i aria-hidden="true">✦</i>
+            <span aria-hidden="true">Whole wings</span>
+            <i aria-hidden="true">✦</i>
+            <span aria-hidden="true">Catfish</span>
+            <i aria-hidden="true">✦</i>
+            <span aria-hidden="true">Chicago mild sauce</span>
+            <i aria-hidden="true">✦</i>
           </div>
         </section>
 
@@ -257,7 +264,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                 src="/images/food/wing-sauce-kitchen.jpg"
                 width={800}
                 height={1740}
-                alt="A freshly cooked chicken wing in Kay’s kitchen"
+                alt="Gloved hands pulling apart a freshly fried pizza puff in Kay’s kitchen"
                 loading="lazy"
               />
               <div className="stamp">
@@ -314,7 +321,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                 <br />
                 menu
               </span>
-              <span>↘</span>
+              <span aria-hidden="true">↘</span>
             </a>
           </div>
           <div className="menu-cards">
@@ -386,7 +393,9 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             </article>
           </div>
           <div className="menu-callout">
-            <div className="callout-icon">K</div>
+            <div className="callout-icon" aria-hidden="true">
+              K
+            </div>
             <p>
               <strong>Every order gets the signature treatment.</strong> Choose
               your seasoning: Lite, Regular, or Extra. Then let the mild sauce
@@ -416,18 +425,20 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             </p>
             <div className="difference-list">
               <span>
-                <i></i> Made fresh to order
+                <i aria-hidden="true"></i> Made fresh to order
               </span>
               <span>
-                <i></i> Chicago-style seasoning
+                <i aria-hidden="true"></i> Chicago-style seasoning
               </span>
               <span>
-                <i></i> Sauce with every meal
+                <i aria-hidden="true"></i> Sauce with every meal
               </span>
             </div>
           </div>
           <div className="quote-panel">
-            <div className="stars">★★★★★</div>
+            <div className="stars" role="img" aria-label="5 out of 5 stars">
+              <span aria-hidden="true">★★★★★</span>
+            </div>
             <blockquote>
               “The best chicken I’ve ever tasted. The flavor will have you
               coming back for more.”
@@ -471,7 +482,9 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                   </address>
                   <p className="payment-note">{LOCATIONS.causeway.paymentNote}</p>
                 </div>
-                <span className="pin">⌖</span>
+                <span className="pin" aria-hidden="true">
+                  ⌖
+                </span>
               </div>
               <div className="location-footer">
                 <LocationHours location="causeway" />
@@ -479,8 +492,9 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                   href={LOCATIONS.causeway.orderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Order online from Causeway Blvd"
                 >
-                  Order here →
+                  Order here <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
@@ -503,7 +517,9 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                   </address>
                   <p className="payment-note">{LOCATIONS.bearss.paymentNote}</p>
                 </div>
-                <span className="pin">⌖</span>
+                <span className="pin" aria-hidden="true">
+                  ⌖
+                </span>
               </div>
               <div className="location-footer">
                 <LocationHours location="bearss" />
@@ -511,8 +527,9 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
                   href={LOCATIONS.bearss.orderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Order online from Bearss Ave"
                 >
-                  Order here →
+                  Order here <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
@@ -531,7 +548,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             to gather.
           </p>
           <a href={`mailto:${EMAIL}`} className="order-btn">
-            Plan your catering →
+            Plan your catering <span aria-hidden="true">→</span>
           </a>
         </section>
       </main>
@@ -550,13 +567,13 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
             Made with heart since 2017.
           </p>
         </div>
-        <nav className="footer-links">
+        <nav className="footer-links" aria-label="Footer navigation">
           <a href="#menu">Menu</a>
           <a href="#story">Our story</a>
           <a href="#locations">Locations</a>
           <a href="#catering">Catering</a>
         </nav>
-        <nav className="social-links">
+        <nav className="social-links" aria-label="Social media">
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
@@ -628,7 +645,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
               <small>{LOCATIONS.causeway.type}</small>
               <small>{LOCATIONS.causeway.paymentNote}</small>
             </span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </a>
           <a
             className="location-option"
@@ -642,7 +659,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
               <small>{LOCATIONS.bearss.type} · Late night</small>
               <small>{LOCATIONS.bearss.paymentNote}</small>
             </span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </dialog>
