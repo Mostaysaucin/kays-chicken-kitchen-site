@@ -40,8 +40,15 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [marqueePaused, setMarqueePaused] = useState(false);
+  const [pendingLocation, setPendingLocation] = useState<LocationId | null>(
+    null,
+  );
+  const [openedFromPicker, setOpenedFromPicker] = useState(false);
+  const [policyAgreed, setPolicyAgreed] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const firstLocationRef = useRef<HTMLButtonElement>(null);
+  const policyCloseRef = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef<string | null>(null);
   const orderTrigger = useRef<HTMLElement | null>(null);
 
@@ -74,19 +81,35 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
     return () => document.removeEventListener("keydown", onEscape);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!dialogRef.current?.open) return;
+    if (pendingLocation !== null) {
+      policyCloseRef.current?.focus();
+    } else {
+      firstLocationRef.current?.focus();
+    }
+  }, [pendingLocation]);
+
   const closeMenu = () => setMenuOpen(false);
-  const openOrder = () => {
+  const openOrderModal = (location: LocationId | null) => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     orderTrigger.current = menuOpen
       ? menuToggleRef.current
       : (document.activeElement as HTMLElement);
+    setPendingLocation(location);
+    setOpenedFromPicker(location === null);
+    setPolicyAgreed(false);
     closeMenu();
     previousOverflow.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
   };
+  const openOrder = () => openOrderModal(null);
   const restoreScroll = () => {
+    setPendingLocation(null);
+    setOpenedFromPicker(false);
+    setPolicyAgreed(false);
     if (previousOverflow.current !== null) {
       document.body.style.overflow = previousOverflow.current;
       previousOverflow.current = null;
@@ -526,14 +549,14 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
               </div>
               <div className="location-footer">
                 <LocationHours location="causeway" />
-                <a
-                  href={LOCATIONS.causeway.orderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => openOrderModal("causeway")}
+                  className="location-order-btn"
                   aria-label="Order online from Causeway Blvd"
                 >
                   Order here <span aria-hidden="true">→</span>
-                </a>
+                </button>
               </div>
             </article>
             <article className="location-card bearss">
@@ -561,14 +584,14 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
               </div>
               <div className="location-footer">
                 <LocationHours location="bearss" />
-                <a
-                  href={LOCATIONS.bearss.orderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => openOrderModal("bearss")}
+                  className="location-order-btn"
                   aria-label="Order online from Bearss Ave"
                 >
                   Order here <span aria-hidden="true">→</span>
-                </a>
+                </button>
               </div>
             </article>
           </div>
@@ -637,7 +660,7 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
           const controls = event.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), a[href]',
+            'button:not([disabled]), a[href], input:not([disabled])',
           );
           const first = controls[0];
           const last = controls[controls.length - 1];
@@ -654,51 +677,145 @@ export default function Redesign({ prices }: { prices: FeaturedPrices }) {
         }}
       >
         <div className="modal">
-          <button
-            className="close"
-            onClick={closeOrder}
-            autoFocus
-            aria-label="Close order options"
-          >
-            ×
-          </button>
-          <p className="eyebrow">Order fresh</p>
-          <h2 id="orderTitle">
-            Which kitchen
-            <br />
-            is cooking for you?
-          </h2>
-          <p className="modal-copy" id="orderDescription">
-            Choose a location to see its live menu and start your order.
-          </p>
-          <a
-            className="location-option"
-            href={LOCATIONS.causeway.orderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="option-number">01</span>
-            <span>
-              <strong>Causeway Blvd.</strong>
-              <small>{LOCATIONS.causeway.type}</small>
-              <small>{LOCATIONS.causeway.paymentNote}</small>
-            </span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            className="location-option"
-            href={LOCATIONS.bearss.orderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="option-number">02</span>
-            <span>
-              <strong>Bearss Ave.</strong>
-              <small>{LOCATIONS.bearss.type} · Late night</small>
-              <small>{LOCATIONS.bearss.paymentNote}</small>
-            </span>
-            <span aria-hidden="true">→</span>
-          </a>
+          {pendingLocation === null ? (
+            <>
+              <button
+                type="button"
+                className="close"
+                onClick={closeOrder}
+                autoFocus
+                aria-label="Close order options"
+              >
+                ×
+              </button>
+              <p className="eyebrow">Order fresh</p>
+              <h2 id="orderTitle">
+                Which kitchen
+                <br />
+                is cooking for you?
+              </h2>
+              <p className="modal-copy" id="orderDescription">
+                Choose a location to see its live menu and start your order.
+              </p>
+              <button
+                ref={firstLocationRef}
+                type="button"
+                className="location-option"
+                onClick={() => {
+                  setPendingLocation("causeway");
+                  setPolicyAgreed(false);
+                }}
+              >
+                <span className="option-number">01</span>
+                <span>
+                  <strong>Causeway Blvd.</strong>
+                  <small>{LOCATIONS.causeway.type}</small>
+                  <small>{LOCATIONS.causeway.paymentNote}</small>
+                </span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                className="location-option"
+                onClick={() => {
+                  setPendingLocation("bearss");
+                  setPolicyAgreed(false);
+                }}
+              >
+                <span className="option-number">02</span>
+                <span>
+                  <strong>Bearss Ave.</strong>
+                  <small>{LOCATIONS.bearss.type} · Late night</small>
+                  <small>{LOCATIONS.bearss.paymentNote}</small>
+                </span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                ref={policyCloseRef}
+                type="button"
+                className="close"
+                onClick={closeOrder}
+                autoFocus
+                aria-label="Close order policy notice"
+              >
+                ×
+              </button>
+              <p className="eyebrow">
+                Important notice · {LOCATIONS[pendingLocation].name}
+              </p>
+              <h2 id="orderTitle">
+                Card &amp; ID
+                <br />
+                required
+              </h2>
+              <div className="policy-box" id="orderDescription">
+                <p className="policy-effective">Effective January 1, 2027</p>
+                <p>
+                  Due to increased fraud, when paying by card for an online
+                  order, you must bring the{" "}
+                  <strong>physical card used to pay</strong> and a{" "}
+                  <strong>matching valid photo ID</strong> at pickup.
+                </p>
+              </div>
+              <label className="policy-agree">
+                <input
+                  type="checkbox"
+                  checked={policyAgreed}
+                  onChange={(event) => setPolicyAgreed(event.target.checked)}
+                />
+                <span>
+                  I understand and agree that starting January 1, 2027, when
+                  paying by card, I must bring the card used to pay and a
+                  matching photo ID to pick up my order.
+                </span>
+              </label>
+              <div className="modal-actions">
+                {policyAgreed ? (
+                  <a
+                    className="order-btn modal-continue"
+                    href={LOCATIONS[pendingLocation].orderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeOrder}
+                  >
+                    I Agree — Order from {LOCATIONS[pendingLocation].name}{" "}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="order-btn modal-continue"
+                    disabled
+                  >
+                    I Agree — Order from {LOCATIONS[pendingLocation].name}{" "}
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="modal-cancel"
+                  onClick={closeOrder}
+                >
+                  Cancel
+                </button>
+              </div>
+              {openedFromPicker && (
+                <button
+                  type="button"
+                  className="modal-back"
+                  onClick={() => {
+                    setPendingLocation(null);
+                    setPolicyAgreed(false);
+                  }}
+                >
+                  ← Choose a different location
+                </button>
+              )}
+            </>
+          )}
         </div>
       </dialog>
     </>

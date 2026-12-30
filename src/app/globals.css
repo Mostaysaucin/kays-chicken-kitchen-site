@@ -38,6 +38,10 @@ a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
 .announcement {
   height: 34px;
   padding: 0 4vw;
@@ -169,6 +173,14 @@ a:focus-visible {
 }
 .order-btn:active {
   transform: scale(0.97);
+}
+.order-btn:disabled,
+.order-btn:disabled:hover,
+.order-btn:disabled:active {
+  background: #cfc8bd;
+  color: #5c564d;
+  cursor: not-allowed;
+  transform: none;
 }
 .header-order {
   padding: 14px 17px;
@@ -1024,11 +1036,15 @@ a:focus-visible {
 .bearss .location-footer p {
   color: #f7f5eb;
 }
-.location-footer a {
+.location-footer a,
+.location-footer .location-order-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   flex: 0 0 auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
   color: var(--gold);
   font:
     600 12px/1 "Oswald",
@@ -1036,7 +1052,8 @@ a:focus-visible {
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
-.bearss .location-footer a {
+.bearss .location-footer a,
+.bearss .location-footer .location-order-btn {
   color: #fff5c8;
 }
 .catering {
@@ -1192,8 +1209,13 @@ a:focus-visible {
   grid-template-columns: 40px 1fr auto;
   gap: 14px;
   align-items: center;
+  width: 100%;
   padding: 21px 0;
+  border: 0;
   border-top: 1px solid #cfc8bd;
+  background: transparent;
+  color: inherit;
+  text-align: left;
   transition:
     padding 0.18s,
     color 0.18s;
@@ -1224,6 +1246,103 @@ a:focus-visible {
   margin-top: 5px;
   color: #70695e;
   font-size: 11px;
+}
+.policy-box {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  background: var(--cream);
+  border: 1px solid #d4cdc2;
+  border-left: 4px solid var(--red);
+  color: var(--ink);
+}
+.policy-effective {
+  margin: 0 0 8px;
+  color: #a33216;
+  font:
+    600 11px/1 "Oswald",
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.policy-box p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.policy-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 26px;
+  padding: 12px 14px;
+  border: 1px solid #d4cdc2;
+  background: rgba(255, 250, 240, 0.55);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2a2722;
+  transition:
+    border-color 0.16s,
+    background 0.16s;
+}
+.policy-agree:hover {
+  border-color: #9e9689;
+}
+.policy-agree:has(input:checked) {
+  border-color: #bd3d1e;
+  background: var(--cream);
+}
+.policy-agree input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.modal-continue {
+  flex: 1 1 auto;
+}
+.modal-cancel {
+  padding: 16px 18px;
+  border: 1px solid #bdb6aa;
+  background: transparent;
+  color: #4f4a42;
+  font:
+    600 12px/1 "Oswald",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.modal-cancel:hover {
+  background: #e3ddd2;
+  color: var(--ink);
+}
+.modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #575249;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.16s;
+}
+.modal-back:hover {
+  color: var(--red);
 }
 @keyframes fade {
   from {
@@ -1657,6 +1776,17 @@ dialog.modal-backdrop::backdrop {
   }
   .modal h2 {
     font-size: clamp(35px, 10vw, 48px);
+  }
+  .policy-box {
+    padding: 15px 16px;
+  }
+  .policy-agree {
+    padding: 11px 12px;
+  }
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
   }
 }
 @media (max-width: 360px) {
